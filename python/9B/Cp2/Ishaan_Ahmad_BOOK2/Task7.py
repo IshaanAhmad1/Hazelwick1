@@ -13,3 +13,6 @@ if num == 0:
     if choice.lower == "yes":
         shop.append(want)
 else:
+    choice = input("Do you want to delete this from the list?")
+    if choice.lower == "yes":
+        shop.del(shop[num])
