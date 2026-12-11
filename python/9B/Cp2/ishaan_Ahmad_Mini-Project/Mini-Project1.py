@@ -4,13 +4,25 @@ word = random.choice(word_list)
 guess = ""
 attempts = 0
 tally = 0
+total_correct_word = ""
+total_word = ""
+a = 0
 while attempts <= 6:
-    print("_ "*len(word), end = (""))
+    print("_ "*len(guess), end="")
     guess = input("Guess a letter: ")
-    for i in range(len(word)):
-        if len(guess) == 1:
+    if len(guess) == 1:
+        for i in range(len(word)):
+            for j in range(len(total_correct_word)):
+                if total_correct_word[j] == word[i]:
+                    a = j
+                    break
             if guess != word[i]:
                 tally+=1
-        if tally == len(word):
-            attempts+=1
+            else:
+                total_correct_word = total_correct_word + word[i]
+    else:
+        print("That guess is not one character. Try again.")
+    if tally == len(word):
+        attempts+=1
     tally = 0
+print(total_word)
