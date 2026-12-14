@@ -6,16 +6,15 @@ attempts = 0
 tally = 0
 total_correct_word = ""
 total_word = ""
-a = 0
+a = "_ "*len(word)
 while attempts <= 6:
-    print("_ "*len(guess), end="")
+    print(a, end="")
     guess = input("Guess a letter: ")
     if len(guess) == 1:
         for i in range(len(word)):
             for j in range(len(total_correct_word)):
                 if total_correct_word[j] == word[i]:
-                    a = j
-                    break
+                    a[2i+1] = word[i]
             if guess != word[i]:
                 tally+=1
             else:
