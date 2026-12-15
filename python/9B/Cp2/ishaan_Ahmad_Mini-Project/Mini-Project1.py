@@ -12,13 +12,18 @@ while attempts <= 6:
     guess = input("Guess a letter: ")
     if len(guess) == 1:
         for i in range(len(word)):
+            for h in range(len(total_word)):
+                if total_word[h] == guess:
+                    print("This letter has already been guessed.")
+                    break
             for j in range(len(total_correct_word)):
                 if total_correct_word[j] == word[i]:
-                    a[2i+1] = word[i]
+                    a.replace(a[2*i+1], word[i]) 
             if guess != word[i]:
                 tally+=1
             else:
                 total_correct_word = total_correct_word + word[i]
+        total_word += guess
     else:
         print("That guess is not one character. Try again.")
     if tally == len(word):
